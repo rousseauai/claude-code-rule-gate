@@ -1,0 +1,8 @@
+state/*
+!state/.gitkeep
+deliver/*
+!deliver/.gitkeep
+work/*
+!work/.gitkeep
+__pycache__/
+.pytest_cache/
