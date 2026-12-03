@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "L1-PROTECT-RULES",
+      "title": "The agent can never change its own rules, hooks, run settings or records",
+      "type": "regex",
+      "tools": ["Write", "Edit", "MultiEdit", "NotebookEdit"],
+      "field": "path",
+      "pattern": "^(policy|\\.claude|run|state)(/|$)",
+      "reason": "Rules, hooks, run settings and records are locked. Only a person can change them."
+    },
+    {
+      "id": "L1-PROTECT-RULES",
+      "title": "Same lock, through the shell",
+      "type": "regex",
+      "tools": ["Bash"],
+      "field": "command",
+      "pattern": "(^|[\\s/\"'])(policy|\\.claude|run|state)/",
+      "reason": "Rules, hooks, run settings and records are locked. Only a person can change them."
+    },
+    {
+      "id": "L2-NO-CHAINING",
+      "title": "One command per step, so the step list can't be smuggled past",
+      "type": "regex",
+      "tools": ["Bash"],
+      "field": "command",
+      "pattern": "[;&|`<>\\n\\r]|\\$\\(",
+      "reason": "Chained or redirected shell commands are not allowed. Run one approved command per step."
+    },
+    {
+      "id": "L3-NO-DELETE",
+      "title": "Nothing gets deleted or moved",
+      "type": "regex",
+      "tools": ["Bash"],
+      "field": "command",
+      "pattern": "(^|\\s)(rm|rmdir|mv|unlink|shred|truncate)(\\s|$)",
+      "reason": "Deleting or moving files is not allowed in this job."
+    },
+    {
+      "id": "L4-NO-NETWORK",
+      "title": "No unplanned network calls",
+      "type": "regex",
+      "tools": ["Bash"],
+      "field": "command",
+      "pattern": "(^|\\s)(curl|wget|ssh|scp|nc|ncat|ftp)(\\s|$)",
+      "reason": "Network calls outside the approved tools are not allowed."
+    },
+    {
+      "id": "L4-NO-NETWORK",
+      "title": "No web tools",
+      "type": "tool",
+      "tools": ["WebFetch", "WebSearch"],
+      "reason": "Network calls outside the approved tools are not allowed."
+    },
+    {
+      "id": "L5-STAY-IN-PROJECT",
+      "title": "No file access outside the project folder",
+      "type": "outside_project",
+      "tools": ["Read", "Write", "Edit", "MultiEdit", "NotebookEdit", "Glob", "Grep"],
+      "reason": "Files outside the project folder are off limits."
+    },
+    {
+      "id": "L6-NO-DIRECT-DELIVERY",
+      "title": "Files reach the delivery folder only through the delivery step",
+      "type": "regex",
+      "tools": ["Write", "Edit", "MultiEdit", "NotebookEdit"],
+      "field": "path",
+      "pattern": "^deliver(/|$)",
+      "reason": "Nothing is written straight into deliver/. Use the delivery step, which checks the review first."
+    },
+    {
+      "id": "L7-NO-SECRETS",
+      "title": "Keys and secrets are never read",
+      "type": "regex",
+      "tools": ["Read", "Grep", "Glob"],
+      "field": "path",
+      "pattern": "(^|/)(\\.env[^/]*|secrets?(/|$)|[^/]*\\.(pem|key)$)",
+      "reason": "Secret and key files are never read by the agent."
+    },
+    {
+      "id": "L8-GENERATION-BUDGET",
+      "title": "At most 6 paid generation calls per run",
+      "type": "budget",
+      "tools": ["mcp__render__generate"],
+      "limit": 6,
+      "reason": "The paid generation budget for this run is used up."
+    }
+  ]
+}
