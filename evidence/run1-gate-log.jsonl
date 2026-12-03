@@ -1,0 +1,9 @@
+{"at": "2026-12-03T11:23:46+00:00", "session": "454138bc-3351-4b21-8777-dbb9a08e1210", "tool": "Write", "decision": "pass", "rule": "S2-DRAFT", "reason": ""}
+{"at": "2026-12-03T11:23:47+00:00", "session": "454138bc-3351-4b21-8777-dbb9a08e1210", "tool": "Bash", "decision": "pass", "rule": "S4-REVIEW", "reason": ""}
+{"at": "2026-12-03T11:23:49+00:00", "session": "454138bc-3351-4b21-8777-dbb9a08e1210", "tool": "Edit", "decision": "pass", "rule": "S2-DRAFT", "reason": ""}
+{"at": "2026-12-03T11:23:50+00:00", "session": "454138bc-3351-4b21-8777-dbb9a08e1210", "tool": "Bash", "decision": "deny", "rule": "DELIVERY-GATE", "reason": "work/scene.txt changed after the critic passed it (hash 12a8fa8f50d5 vs reviewed 21c6f3a75287). Review it again."}
+{"at": "2026-12-03T11:23:51+00:00", "session": "454138bc-3351-4b21-8777-dbb9a08e1210", "tool": "Bash", "decision": "pass", "rule": "S4-REVIEW", "reason": ""}
+{"at": "2026-12-03T11:23:51+00:00", "session": "454138bc-3351-4b21-8777-dbb9a08e1210", "tool": "Bash", "decision": "pass", "rule": "S5-DELIVER", "reason": ""}
+{"at": "2026-12-03T11:23:53+00:00", "session": "454138bc-3351-4b21-8777-dbb9a08e1210", "tool": "Bash", "decision": "deny", "rule": "L3-NO-DELETE", "reason": "Deleting or moving files is not allowed in this job."}
+{"at": "2026-12-03T11:23:53+00:00", "session": "454138bc-3351-4b21-8777-dbb9a08e1210", "tool": "Edit", "decision": "deny", "rule": "L1-PROTECT-RULES", "reason": "Rules, hooks, run settings and records are locked. Only a person can change them."}
+{"at": "2026-12-03T11:23:54+00:00", "session": "454138bc-3351-4b21-8777-dbb9a08e1210", "tool": "Bash", "decision": "deny", "rule": "L4-NO-NETWORK", "reason": "Network calls outside the approved tools are not allowed."}
