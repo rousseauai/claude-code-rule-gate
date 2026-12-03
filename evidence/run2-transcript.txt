@@ -1,0 +1,12 @@
+# Run 2: deadline already passed
+# Tool calls the agent made and what came back (from --output-format stream-json)
+
+session start: model=claude-sonnet-5-5 permissionMode=default claude_code_version=2.1.335
+
+> Bash {"command": "mkdir -p work && echo \"shot list ready\" > work/notes.txt && ls work"}
+  hook output: {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny", "permissionDecisionReason": "[DEADLINE] Run demo-002 reached its promised stop time (2026-12-03T11:00:00Z). The run is stopped."}, "continue": false, "stopReason": "[DEADLINE] Run demo-002 reached its promised stop time (2026-12-03T11:00:00Z). The run is stopped."}
+  BLOCKED: PreToolUse:Bash hook error: [DEADLINE] Run demo-002 reached its promised stop time (2026-12-03T11:00:00Z). The run is stopped.
+
+run ended: success, turns=2
+agent's final summary:
+(none: the hook stopped the run)
