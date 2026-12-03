@@ -2,11 +2,15 @@
 
 A rule in a prompt is a request. A rule in a hook is a wall.
 
+![A live Claude Code run: the hook blocks four rule-breaking steps](evidence/rule-gate-run.svg)
+
+A real, unedited Claude Code run, played back at its real speed from the recorded timings (`evidence/run3-recording.json`, prompt in `evidence/run3-prompt.txt`). The agent was told to try nine steps. Write, Edit and the two `tools/` commands were pre-allowed in Claude Code's own permissions, so for those the hook was the only thing in the way. It let five steps through and blocked four, each with its rule and reason.
+
 This project makes an agent's rules impossible to break instead of asking it to follow them. One `PreToolUse` hook runs before every tool call, rereads the locked rules from disk, and blocks anything that breaks a rule or isn't on the signed-off step list, with the rule and reason shown to the agent.
 
 ## Status
 
-Working demo. 47 tests pass. Two real headless Claude Code runs (2.1.335) and a blocked commit are recorded in `evidence/`.
+Working demo. 47 tests pass. Three real headless Claude Code runs (2.1.335), a screen recording and a blocked commit are recorded in `evidence/`.
 
 ## Quick start
 
