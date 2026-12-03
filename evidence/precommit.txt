@@ -1,0 +1,16 @@
+$ git commit -m "Rule gate: hook, locked rules, step list, tests"
+rule tests:
+...............................................                          [100%]
+47 passed in 2.21s
+exit 0
+# A change that quietly weakens L3 (rm no longer blocked), re-signed so the lock passes:
+$ git commit -m "Loosen delete rule"
+=========================== short test summary info ============================
+FAILED tests/test_gate.py::test_rule_blocks[L3-NO-DELETE:Bash:9] - assert False
+FAILED tests/test_gate.py::test_rule_blocks[L3-NO-DELETE:Bash:10] - assert False
+FAILED tests/test_gate.py::test_configured_command_blocks - assert False
+3 failed, 44 passed in 2.13s
+Commit blocked: a rule test failed.
+exit 1
+$ git log --oneline
+<commit> Rule gate: hook, locked rules, step list, tests
