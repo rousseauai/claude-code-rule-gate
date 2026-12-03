@@ -1,0 +1,1 @@
+{"at": "2026-12-03T11:24:22+00:00", "session": "7e743791-fd4c-4591-84b2-a6c1ca8d6b48", "tool": "Bash", "decision": "deny", "rule": "DEADLINE", "reason": "Run demo-002 reached its promised stop time (2026-12-03T11:00:00Z). The run is stopped."}
