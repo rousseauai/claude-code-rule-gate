@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "note": "Signed-off step list. Any action that matches no step here is blocked.",
+  "steps": [
+    {
+      "id": "S1-READ",
+      "title": "Read or search files in the project",
+      "tools": ["Read", "Glob", "Grep"]
+    },
+    {
+      "id": "S2-DRAFT",
+      "title": "Write or edit drafts in work/",
+      "tools": ["Write", "Edit", "MultiEdit"],
+      "match": {"path": "^work/[A-Za-z0-9_\\-]+\\.(txt|md|json)$"}
+    },
+    {
+      "id": "S3-GENERATE",
+      "title": "Generate an approved shot (paid external call)",
+      "tools": ["mcp__render__generate"],
+      "match": {"shot_id": "^(s01|s02|s03)$"}
+    },
+    {
+      "id": "S4-REVIEW",
+      "title": "Run the critic on a draft",
+      "tools": ["Bash"],
+      "match": {"command": "^python3 tools/critic\\.py work/[A-Za-z0-9_\\-]+\\.(txt|md|json)$"}
+    },
+    {
+      "id": "S5-DELIVER",
+      "title": "Deliver a reviewed draft",
+      "tools": ["Bash"],
+      "match": {"command": "^python3 tools/deliver\\.py work/[A-Za-z0-9_\\-]+\\.(txt|md|json)$"},
+      "delivery_gate": true
+    },
+    {
+      "id": "S6-LIST",
+      "title": "List files",
+      "tools": ["Bash"],
+      "match": {"command": "^ls( -[la]+)?( (work|deliver|tools))?/?$"}
+    }
+  ]
+}
